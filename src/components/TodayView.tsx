@@ -217,6 +217,63 @@ export const TodayView: React.FC<TodayViewProps> = ({
 
       <MLDAICompanion />
 
+
+{/* PEP Emergency Support */}
+<section className="rounded-3xl bg-white border border-amber-200 p-5 sm:p-6 space-y-4">
+  <div className="flex items-start gap-3">
+    <div className="w-11 h-11 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
+      <ShieldCheck className="w-6 h-6" />
+    </div>
+
+    <div>
+      <h2 className="text-lg font-semibold text-[#13201B]">
+        PEP Emergency Support
+      </h2>
+      <p className="text-sm text-[#46564F] mt-1">
+        Information and access to Post-Exposure Prophylaxis (PEP).
+      </p>
+    </div>
+  </div>
+
+  <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4">
+    <p className="text-sm font-semibold text-amber-900">
+      Had a possible recent HIV exposure?
+    </p>
+    <p className="text-sm text-amber-900 mt-2 leading-relaxed">
+      Seek medical care immediately. PEP must be started as soon
+      as possible, no later than 72 hours after possible exposure.
+      A healthcare professional will assess whether PEP is suitable.
+    </p>
+    <p className="text-sm text-amber-900 mt-2">
+      When prescribed, PEP is generally taken for 28 days.
+    </p>
+  </div>
+
+  <div className="flex flex-wrap gap-3">
+    <button
+      type="button"
+      onClick={() => onNavigateTab('clinics')}
+      className="min-h-[44px] px-4 py-2 rounded-xl bg-[#145C48] text-white text-sm font-medium hover:bg-[#0F4637]"
+    >
+      Find a healthcare facility
+    </button>
+
+    <button
+      type="button"
+      onClick={() => onNavigateTab('bookings')}
+      className="min-h-[44px] px-4 py-2 rounded-xl border border-stone-300 bg-white text-[#13201B] text-sm font-medium hover:bg-stone-50"
+    >
+      Appointment services
+    </button>
+  </div>
+
+  <p className="text-xs text-[#46564F]">
+    PEP is different from ongoing ART. Do not wait for an online
+    appointment or AI response if you may need emergency PEP.
+  </p>
+</section>
+
+
       {/* Speech-Free & Visual One-Tap Interaction Hub */}
       {nonVerbalMode ? (
         <section
