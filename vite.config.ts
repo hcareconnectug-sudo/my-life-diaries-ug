@@ -7,7 +7,9 @@ import {VitePWA} from 'vite-plugin-pwa';
 
 export default defineConfig(() => {
   return {
-    plugins: [
+  base: '/my-life-diaries-ug/',
+
+  plugins: [
       react(),
       tailwindcss(),
       VitePWA({
