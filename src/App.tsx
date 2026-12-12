@@ -705,8 +705,12 @@ export default function App() {
               else setStaffSection('workspace');
             }}
             className="text-base sm:text-lg font-display font-bold tracking-tight text-[#13201B] whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            {discreet ? t.brandDiscreet : t.brandPublic}
+                    >
+            <img
+              src={`${import.meta.env.BASE_URL}mld-logo.svg`}
+              alt="My Life Diaries"
+              className="h-10 w-auto max-w-[180px] object-contain"
+            />
           </button>
 
           {activeRole === 'patient' ? (
