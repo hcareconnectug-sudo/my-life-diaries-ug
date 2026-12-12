@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 16.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 width="512px" height="512px" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve">
+<g>
+	<text transform="matrix(1.2145 0 0 1 204.1396 227.5908)" font-family="'MyriadPro-BoldCond'" font-size="92.8115">My Life</text>
+	<text transform="matrix(1.2145 0 0 1 207.1387 358.0986)" font-family="'MyriadPro-BoldCond'" font-size="92.8115">Dairies</text>
+	<g>
+		<polygon fill="#C9DDEF" points="48.304,236.958 19.465,236.69 19.081,277.916 18.475,343.037 43.593,343.271 94.759,343.749 
+			142.205,344.189 201.579,362.419 174.73,348.213 148.786,336.809 110.221,331.796 31.603,331.995 32.833,250.492 49.127,248.423 
+					"/>
+		<polygon fill="#F2DFC9" points="110.676,184.635 84.272,173.032 67.685,210.775 41.484,270.395 64.479,280.501 111.325,301.09 
+			154.762,320.18 202.162,360.317 183.076,336.687 163.719,315.985 130.245,296.192 57.899,265.415 91.126,190.982 106.918,195.499 
+					"/>
+		<polygon fill="#F1C268" points="179.991,164.155 158.989,144.389 130.733,174.412 86.103,221.837 104.394,239.051 
+			141.656,274.118 176.208,306.638 207.453,360.317 197.372,331.663 186.051,305.681 161.124,275.832 103.237,222.634 
+			159.445,163.599 172.817,173.136 		"/>
+	</g>
+	<linearGradient id="SVGID_1_" gradientUnits="userSpaceOnUse" x1="207.4517" y1="259.5137" x2="485.7578" y2="259.5137">
+		<stop  offset="0.0099" style="stop-color:#BDCAE7"/>
+		<stop  offset="0.4926" style="stop-color:#F9CBDF"/>
+		<stop  offset="1" style="stop-color:#F6891F"/>
+	</linearGradient>
+	<rect x="207.452" y="252.354" fill="url(#SVGID_1_)" width="278.306" height="14.321"/>
+</g>
+</svg>

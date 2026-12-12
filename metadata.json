@@ -1,0 +1,6 @@
+{
+  "name": "My Life Diaries",
+  "description": "Confidential offline-first digital health companion for managing HIV treatment, discreet reminders, Uganda healthcare facility locations, and multilingual support.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
