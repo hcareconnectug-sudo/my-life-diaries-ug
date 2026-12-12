@@ -15,6 +15,7 @@ import {TranslationBundle} from '../i18n/translations';
 import {AppStatePayload, CareSettings, DoseLog, ReminderItem} from '../types';
 import {computeStreak, getFutureDateISO, getTodayISO, isValidBackupPayload} from '../utils/storage';
 import {PWAInstallButton} from './PWAInstallButton';
+import { MLDAICompanion } from './MLDAICompanion';
 
 interface TodayViewProps {
   state: AppStatePayload;
@@ -213,6 +214,8 @@ export const TodayView: React.FC<TodayViewProps> = ({
           </div>
         </div>
       </section>
+
+      <MLDAICompanion />
 
       {/* Speech-Free & Visual One-Tap Interaction Hub */}
       {nonVerbalMode ? (
