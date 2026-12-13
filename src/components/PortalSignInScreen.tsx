@@ -295,11 +295,8 @@ export const PortalSignInScreen: React.FC<PortalSignInScreenProps> = ({
             <span>Role-Isolated Access · Offline-Ready Uganda Health Companion</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#13201B] text-balance">
-            {discreetMode ? 'Sign in to Your Private Workspace' : 'Select Your Role Portal to Sign In'}
+            {discreetMode ? 'Sign in to Your Private Workspace' : 'Portal to Sign In'}
           </h1>
-          <p className="text-sm text-[#46564F] max-w-2xl leading-relaxed">
-            Each user role signs into a strictly separated interface. Patients only access personal care, bookings, clinics, and support; clinical, pharmacy, delivery, and administrator dashboards require role sign-in.
-          </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
