@@ -279,6 +279,14 @@ export const PortalSignInScreen: React.FC<PortalSignInScreenProps> = ({
           </div>
         </div>
       </header>
+      {/* My Life Diaries Top Banner */}
+<div className="w-full overflow-hidden bg-white">
+  <img
+    src={`${import.meta.env.BASE_URL}banner1.jpg`}
+    alt="My Life Diaries"
+    className="w-full h-36 sm:h-52 lg:h-64 object-cover object-center"
+  />
+</div>
 
       <main className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
         <div className="space-y-2">
