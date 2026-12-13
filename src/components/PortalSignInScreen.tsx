@@ -266,7 +266,12 @@ export const PortalSignInScreen: React.FC<PortalSignInScreenProps> = ({
 
             <button
               type="button"
-              onClick={onToggleDiscreetMode}
+              onClick={() => {
+                if (!discreetMode) {
+                  handleSelectPortal('patient');
+                }
+                onToggleDiscreetMode();
+              }}
               className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 discreetMode
                   ? 'bg-[#145C48] text-white hover:bg-[#0F4637]'
@@ -297,8 +302,9 @@ export const PortalSignInScreen: React.FC<PortalSignInScreenProps> = ({
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left: Individual Portal Selector */}
-          <div className="lg:col-span-5 space-y-2.5">
-            {PORTAL_CARDS.map((card) => {
+          {!discreetMode && (
+            <div className="lg:col-span-5 space-y-2.5">
+              {PORTAL_CARDS.map((card) => {
               const isSelected = selectedRole === card.role;
               return (
                 <button
@@ -330,18 +336,24 @@ export const PortalSignInScreen: React.FC<PortalSignInScreenProps> = ({
               );
             })}
           </div>
+          )}
 
           {/* Right: Dedicated Sign-In Card for Selected Role */}
-          <section className="lg:col-span-7 rounded-3xl bg-white border border-[#DCE3DE] p-6 sm:p-8 space-y-6">
+          <section className={`${discreetMode ? 'lg:col-span-12' : 'lg:col-span-7'} rounded-3xl bg-white border border-[#DCE3DE] p-6 sm:p-8 space-y-6`}>
             <div className="flex items-start gap-3.5">
               <div className="w-11 h-11 rounded-2xl bg-[#145C48]/10 text-[#145C48] flex items-center justify-center shrink-0">
                 <Lock className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="text-xl font-semibold text-[#13201B]">{activePortalMeta.title}</h2>
-                <p className="mt-1 text-xs text-[#46564F] leading-relaxed">
-                  {activePortalMeta.subtitle}
-                </p>
+                <h2 className="text-xl font-semibold text-[#13201B]">
+                  {discreetMode ? 'Account Login' : activePortalMeta.title}
+                </h2>
+
+                {!discreetMode && (
+                  <p className="mt-1 text-xs text-[#46564F] leading-relaxed">
+                    {activePortalMeta.subtitle}
+                  </p>
+                )}
               </div>
             </div>
 
