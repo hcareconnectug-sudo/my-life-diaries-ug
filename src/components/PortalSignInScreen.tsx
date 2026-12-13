@@ -290,10 +290,6 @@ export const PortalSignInScreen: React.FC<PortalSignInScreenProps> = ({
 
       <main className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 text-xs font-medium text-[#145C48]">
-            <ShieldCheck className="w-4 h-4 shrink-0" />
-            <span>Role-Isolated Access · Offline-Ready Uganda Health Companion</span>
-          </div>
           <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#13201B] text-balance">
             {discreetMode ? 'Sign in to Your Private Workspace' : 'Portal to Sign In'}
           </h1>
