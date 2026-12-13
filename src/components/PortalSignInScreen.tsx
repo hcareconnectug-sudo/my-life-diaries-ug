@@ -291,7 +291,7 @@ export const PortalSignInScreen: React.FC<PortalSignInScreenProps> = ({
       <main className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
         <div className="space-y-2">
           <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#13201B] text-balance">
-            {discreetMode ? 'Sign in to Your Private Workspace' : 'Portal to Sign In'}
+            {discreetMode ? 'Portal Signin' : 'Portal SignIn'}
           </h1>
         </div>
 
