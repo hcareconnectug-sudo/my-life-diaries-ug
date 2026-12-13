@@ -344,29 +344,6 @@ export const PortalSignInScreen: React.FC<PortalSignInScreenProps> = ({
               </div>
             </div>
 
-            {roleUsers.length > 0 && (
-              <div className="space-y-2">
-                <div className="text-xs font-medium text-[#46564F]">
-                  Registered accounts for this portal
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {roleUsers.map((u) => (
-                    <button
-                      key={u.id}
-                      type="button"
-                      onClick={() => handleSelectUserChip(u.code)}
-                      className={`min-h-[38px] px-3 py-1.5 rounded-xl border text-xs font-mono transition-colors whitespace-nowrap cursor-pointer ${
-                        userCodeInput.trim().toUpperCase() === u.code
-                          ? 'bg-[#145C48] border-[#145C48] text-white'
-                          : 'bg-[#F3F6F4] border-[#DCE3DE] text-[#13201B] hover:border-[#145C48]/40'
-                      }`}
-                    >
-                      {u.code} {!u.active ? '(Suspended)' : ''}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
 
             <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
               <label className="block">
