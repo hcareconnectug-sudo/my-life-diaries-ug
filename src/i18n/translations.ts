@@ -121,7 +121,7 @@ export interface TranslationBundle {
 export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
   en: {
     brandPublic: 'My Life Diaries',
-    brandDiscreet: 'Daily Wellness',
+    brandDiscreet: 'Healthy mind',
     navToday: 'Today',
     navBookings: 'Bookings',
     navReminders: 'Reminders',
