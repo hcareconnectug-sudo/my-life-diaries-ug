@@ -13,6 +13,7 @@ import {
 import {SUPPORTED_LANGUAGES, TranslationBundle} from '../i18n/translations';
 import {LanguageCode, PrototypeUser, UserRole} from '../types';
 import {hashPortalPin} from '../utils/storage';
+import {supabase} from '../lib/supabase';
 
 interface PortalSignInScreenProps {
   users: PrototypeUser[];
@@ -129,62 +130,107 @@ export const PortalSignInScreen: React.FC<PortalSignInScreenProps> = ({
     setErrorMsg(null);
   };
 
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
+
     const code = userCodeInput.trim().toUpperCase();
+
     if (!code) {
       setErrorMsg('Enter your assigned user ID to continue.');
       return;
     }
 
-    const user = users.find((u) => u.code.toUpperCase() === code && u.role === selectedRole);
-    if (!user) {
-      onFailedAttempt(code, selectedRole, `Invalid user ID for ${selectedRole} portal`);
-      setErrorMsg(`No ${selectedRole.replace('_', ' ')} account matches ID "${code}".`);
-      return;
-    }
-
-    if (!user.active) {
-      onFailedAttempt(user.code, selectedRole, 'Suspended account sign-in blocked');
-      setErrorMsg('This account is suspended by an Administrator.');
-      return;
-    }
-
-    // For Patient portal without an existing PIN, allow optional quick entry or setting a 4-digit PIN
-    if (selectedRole === 'patient' && !user.pinHash && !pinInput.trim()) {
-      onSignInSuccess(user);
-      return;
-    }
-
-    const cleanPin = pinInput.replace(/\D/g, '');
-    if (cleanPin.length !== 4) {
-      setErrorMsg('Enter a 4-digit portal PIN.');
-      return;
-    }
-
     setIsSubmitting(true);
+
     try {
+      // Check the account ID against Supabase
+      const {data, error} = await supabase.rpc(
+        'verify_portal_account',
+        {p_account_id: code}
+      );
+
+      if (error) {
+        console.error('Supabase account verification failed:', error);
+        setErrorMsg('Unable to verify your account. Please try again.');
+        return;
+      }
+
+      // Match Supabase roles to My Life Diaries roles
+      const roleMap: Record<string, UserRole> = {
+        'Patient': 'patient',
+        'Healthcare Worker': 'health_worker',
+        'Pharmacist': 'pharmacy',
+        'RID': 'delivery_agent',
+        'Admin': 'administrator',
+      };
+
+      const registeredRole =
+        typeof data === 'string' ? roleMap[data] : undefined;
+
+      if (!registeredRole || registeredRole !== selectedRole) {
+        onFailedAttempt(code, selectedRole, 'Account not registered for this portal');
+        setErrorMsg('This account is not registered for the selected portal.');
+        return;
+      }
+
+      // Find the matching existing local account
+      const user = users.find(
+        (u) => u.code.toUpperCase() === code && u.role === selectedRole
+      );
+
+      if (!user) {
+        setErrorMsg('Account details are unavailable. Please contact the Administrator.');
+        return;
+      }
+
+      if (!user.active) {
+        onFailedAttempt(user.code, selectedRole, 'Suspended account sign-in blocked');
+        setErrorMsg('This account is suspended by an Administrator.');
+        return;
+      }
+
+      // Preserve the existing patient quick-entry option
+      if (selectedRole === 'patient' && !user.pinHash && !pinInput.trim()) {
+        onSignInSuccess(user);
+        return;
+      }
+
+      const cleanPin = pinInput.replace(/\D/g, '');
+
+      if (cleanPin.length !== 4) {
+        setErrorMsg('Enter a 4-digit portal PIN.');
+        return;
+      }
+
       if (!user.pinHash) {
         if (confirmPinInput.replace(/\D/g, '') !== cleanPin) {
           setErrorMsg('Both 4-digit PIN entries must match to claim this account.');
           return;
         }
+
         const newHash = await hashPortalPin(user.code, cleanPin);
         onSignInSuccess(user, newHash);
       } else {
         const attemptHash = await hashPortalPin(user.code, cleanPin);
+
         if (attemptHash !== user.pinHash) {
           onFailedAttempt(user.code, selectedRole, 'Incorrect portal PIN');
           setErrorMsg('Incorrect 4-digit portal PIN. Try again or ask an Admin to reset it.');
           return;
         }
+
         onSignInSuccess(user);
       }
+    } catch (err) {
+      console.error('Sign-in error:', err);
+      setErrorMsg('A sign-in error occurred. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
   };
+
 
   const activePortalMeta = PORTAL_CARDS.find((c) => c.role === selectedRole)!;
 
